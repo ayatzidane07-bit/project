@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Licence Informatique</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#1f3c45,#2e5b66);
+  color:white;
+}
+
+h1, h2{
+  text-align:center;
+  padding:20px;
+}
+
+.container{
+  width:95%;
+  margin:auto;
+  margin-bottom:40px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#0e2a33;
+  border-radius:12px;
+  overflow:hidden;
+  margin-bottom:30px;
+}
+
+th{
+  background:#123944;
+  padding:15px;
+}
+
+td{
+  padding:12px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  text-align:center;
+}
+
+.unit-row{
+background:#0a1c22;
+font-weight:bold;
+color:#9bdfff;
+}
+
+.total-row{
+background:#143d47;
+font-weight:bold;
+font-size:16px;
+}
+/* ======== الإضافة الجديدة فقط هنا ======== */
+
+.input-field{
+  position:relative;
+  display:inline-block;
+  margin:3px;
+}
+
+.input-field input{
+  width:55px;
+  padding:14px 5px 5px 5px;
+  text-align:center;
+  border:1px solid #2e6d7c;
+  border-radius:6px;
+  background:transparent;
+  color:white;
+  outline:none;
+  transition:0.2s;
+}
+
+.input-field label{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#ccc;
+  font-size:12px;
+  pointer-events:none;
+  transition:.3s;
+}
+
+.input-field input:focus{
+  border-color:#1d5dfe;
+  box-shadow:0 0 5px #3179ff;
+}
+.input-field input:focus + label,
+.input-field input:not(:placeholder-shown) + label{
+  top:0;
+  transform:translate(-50%,-50%);
+  font-size:11px;
+  background:#0e2a33;   /* نفس لون خلفية الجدول */
+  padding:0 4px;
+  color:#1d5dfe;
+}
+
+/* ======================================= */
+
+.total-row{
+  background:#123944;
+  font-weight:bold;
+}
+
+.summary{
+  background:#0e2a33;
+  padding:20px;
+  border-radius:12px;
+  width:400px;
+  margin:auto;
+  text-align:left;
+}
+
+.success{ color:#00ff9c; }
+.fail{ color:#ff4d4d; }
+
+button{
+  display:block;
+  margin:10px auto 30px;
+  padding:8px 20px;
+  border:none;
+  border-radius:8px;
+  background:#2e6d7c;
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#1f4d5b;
+}
+
+.back-link{
+    position:fixed;   /* أفضل من absolute */
+    top:20px;
+    left:20px;        /* 👈 أقصى اليسار */
+
+   background:linear-gradient(135deg,#1f3c45,#2e5b66);
+    color:#fff;
+
+    padding:8px 16px;
+    border-radius:25px;
+
+    text-decoration:none;
+    font-size:14px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+    z-index:999;
+}
+
+.back-link:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 768px){
+
+  h1{
+    font-size:20px;
+  }
+
+  h2{
+    font-size:18px;
+  }
+
+  table{
+    font-size:12px;
+  }
+
+  th, td{
+    padding:8px 4px;
+  }
+
+  /* نجعل الجدول قابل للتمرير أفقياً */
+  .container{
+    overflow-x:auto;
+  }
+
+  table{
+    min-width:700px;
+  }
+
+  /* تصغير حجم inputs */
+  .input-field input{
+    width:45px;
+    padding:12px 4px 4px 4px;
+    font-size:12px;
+  }
+
+  .input-field label{
+    font-size:10px;
+  }
+
+  .summary{
+    width:90%;
+    font-size:14px;
+  }
+
+  button{
+    width:80%;
+    font-size:14px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<h1>Licence 1 Informatique</h1>
+
+<a href="Licance3.html" class="back-link">← Back</a>
+
+<div class="container">
+<h2>Semestre 1</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Coef</th>
+<th>Crédit</th>
+<th>Notes</th>
+<th>Moyenne</th>
+<th>Crédit</th>
+</tr>
+</thead>
+<tbody id="s1Table"></tbody>
+<tfoot>
+<tr class="total-row">
+<td colspan="4">Moyenne S1</td>
+<td id="avgS1">0</td>
+<td id="creditS1">0</td>
+</tr>
+</tfoot>
+</table>
+
+<h2>Semestre 2</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Coef</th>
+<th>Crédit</th>
+<th>Notes</th>
+<th>Moyenne</th>
+<th>Crédit</th>
+</tr>
+</thead>
+<tbody id="s2Table"></tbody>
+<tfoot>
+<tr class="total-row">
+<td colspan="4">Moyenne S2</td>
+<td id="avgS2">0</td>
+<td id="creditS2">0</td>
+</tr>
+</tfoot>
+</table>
+
+<button onclick="resetAll()">Réinitialiser</button>
+
+<div class="summary">
+<p>Moyenne S1 : <span id="finalS1">0</span></p>
+<p>Moyenne S2 : <span id="finalS2">0</span></p>
+<p><strong>Moyenne Annuelle : <span id="annual">0</span></strong></p>
+</div>
+
+</div>
+
+<script>
+// ---------- Semestre 3 ----------
+const semestre1 = [
+
+ { name:"Operating Systems", coef:3, credit:5, type:"td_tp" },
+ { name:"Compilation", coef:3, credit:5, type:"td_tp" },
+
+ { name:"Software Engineering", coef:3, credit:5, type:"td_tp" },
+ { name:"Human-Computer Interaction", coef:3, credit:5, type:"td_tp" },
+
+ { name:"Linear Programming", coef:2, credit:4, type:"td" },
+ { name:"Probability", coef:2, credit:4, type:"td" },
+
+ { name:"Economics", coef:1, credit:2, type:"exam" }
+];
+
+// ---------- Semestre 4 ----------
+const semestre2 = [
+
+ { name:"Mobile Applications", coef:2, credit:4, type:"tp" },
+ { name:"Computer Security", coef:3, credit:5, type:"td" },
+
+ { name:"Artificial Intelligence", coef:3, credit:5, type:"tp" },
+ { name:"Semi-Structured Data", coef:2, credit:4, type:"tp" },
+
+ { name:"Project", coef:2, credit:4, type:"exam" },
+ { name:"Scientific Writing", coef:1, credit:2, type:"exam" },
+
+ { name:"Startup Creation", coef:1, credit:2, type:"exam" }
+
+];
+function createTable(data, id){
+  const table = document.getElementById(id);
+  table.innerHTML = "";
+
+  data.forEach((mod,index)=>{
+
+    let inputs="";
+
+    if(mod.type==="exam"){
+      inputs=`
+      <div class="input-field">
+        <input type="number" id="${id}exam${index}" min="0" max="20" placeholder=" ">
+        <label>Exam</label>
+      </div>`;
+    }
+
+    else if(mod.type==="td"){
+      inputs=`
+      <div class="input-field">
+        <input type="number" id="${id}td${index}" min="0" max="20" placeholder=" ">
+        <label>TD</label>
+      </div>
+      <div class="input-field">
+        <input type="number" id="${id}exam${index}" min="0" max="20" placeholder=" ">
+        <label>Exam</label>
+      </div>`;
+    }
+     else if(mod.type==="tp"){
+  inputs=`
+  <div class="input-field">
+    <input type="number" id="${id}tp${index}" min="0" max="20" placeholder=" ">
+    <label>TP</label>
+  </div>
+  <div class="input-field">
+    <input type="number" id="${id}exam${index}" min="0" max="20" placeholder=" ">
+    <label>Exam</label>
+  </div>`;
+}
+    else if(mod.type==="td_tp"){
+      inputs=`
+      <div class="input-field">
+        <input type="number" id="${id}td${index}" min="0" max="20" placeholder=" ">
+        <label>TD</label>
+      </div>
+      <div class="input-field">
+        <input type="number" id="${id}tp${index}" min="0" max="20" placeholder=" ">
+        <label>TP</label>
+      </div>
+      <div class="input-field">
+        <input type="number" id="${id}exam${index}" min="0" max="20" placeholder=" ">
+        <label>Exam</label>
+      </div>`;
+    }
+
+    table.innerHTML += `
+      <tr>
+        <td>${mod.name}</td>
+        <td>${mod.coef}</td>
+        <td>${mod.credit}</td>
+        <td>${inputs}</td>
+        <td id="${id}avg${index}">-</td>
+        <td id="${id}credit${index}">0</td>
+      </tr>
+    `;
+
+    //  بعد كل مادتين نضيف سطر الوحدة
+    if((index+1) % 2 === 0){
+
+  let unitName = "Fundamental Unit";
+
+  if(data[index].coef <= 2 && data[index-1].coef <= 2){
+    unitName = "Discovery Unit";
+  }
+
+  table.innerHTML += `
+    <tr class="unit-row">
+      <td><strong>${unitName}</strong></td>
+      <td colspan="2"></td>
+      <td></td>
+      <td id="${id}unit${index}">-</td>
+      <td></td>
+    </tr>
+  `;
+}
+
+  });
+}
+
+createTable(semestre1,"s1Table");
+createTable(semestre2,"s2Table");
+
+function calculateSemester(data,id,avgId,creditId){
+  let total=0;
+  let totalCoef=0;
+  let totalCredit=0;
+
+  data.forEach((mod,index)=>{
+
+    let examInput=document.getElementById(`${id}exam${index}`);
+    let tdInput=document.getElementById(`${id}td${index}`);
+    let tpInput=document.getElementById(`${id}tp${index}`);
+
+    let exam=examInput ? examInput.value : "";
+    let td=tdInput ? tdInput.value : "";
+    let tp=tpInput ? tpInput.value : "";
+
+    let moyenne=0;
+    let complete=false;
+
+    // ---- تحقق من إدخال كل القيم ----
+
+    if(mod.type==="exam"){
+      if(exam !== ""){
+        moyenne=parseFloat(exam);
+        complete=true;
+      }
+    }
+
+    else if(mod.type==="td"){
+      if(td !== "" && exam !== ""){
+        moyenne=(parseFloat(td)*0.4)+(parseFloat(exam)*0.6);
+        complete=true;
+      }
+    }
+
+    else if(mod.type==="tp"){
+      if(tp !== "" && exam !== ""){
+        moyenne=(parseFloat(tp)*0.4)+(parseFloat(exam)*0.6);
+        complete=true;
+      }
+    }
+
+    else if(mod.type==="td_tp"){
+      if(td !== "" && tp !== "" && exam !== ""){
+        let cc=(parseFloat(td)+parseFloat(tp))/2;
+        moyenne=(cc*0.4)+(parseFloat(exam)*0.6);
+        complete=true;
+      }
+    }
+
+    let avgCell=document.getElementById(`${id}avg${index}`);
+
+    if(complete){
+      avgCell.textContent=moyenne.toFixed(2);
+      avgCell.className = moyenne>=10 ? "success" : "fail";
+
+      if(moyenne>=10){
+        document.getElementById(`${id}credit${index}`).textContent=mod.credit;
+        totalCredit+=mod.credit;
+      } else{
+        document.getElementById(`${id}credit${index}`).textContent=0;
+      }
+
+      total+=moyenne*mod.coef;
+      totalCoef+=mod.coef;
+    }
+    else{
+      avgCell.textContent="-";
+      avgCell.className="";
+      document.getElementById(`${id}credit${index}`).textContent=0;
+    }
+
+  });
+  // ===== حساب معدل كل مادتين  حساب معدل كل مادتين =====
+
+for(let i=1; i<data.length; i+=2){
+
+  let avg1 = parseFloat(document.getElementById(`${id}avg${i-1}`).textContent);
+  let avg2 = parseFloat(document.getElementById(`${id}avg${i}`).textContent);
+
+  if(!isNaN(avg1) && !isNaN(avg2)){
+
+    let coef1 = data[i-1].coef;
+    let coef2 = data[i].coef;
+
+    let unitAvg = ((avg1*coef1)+(avg2*coef2)) / (coef1+coef2);
+
+    document.getElementById(`${id}unit${i}`).textContent = unitAvg.toFixed(2);
+  }
+  else{
+    document.getElementById(`${id}unit${i}`).textContent = "-";
+  }
+
+}
+let semesterCell = document.getElementById(avgId);
+
+if(totalCoef === data.reduce((sum,m)=>sum+m.coef,0)){
+    let semesterAvg = total / totalCoef;
+    semesterCell.textContent = semesterAvg.toFixed(2);
+    document.getElementById(creditId).textContent = totalCredit;
+    return semesterAvg;
+}
+else{
+    semesterCell.textContent = "-";
+    document.getElementById(creditId).textContent = totalCredit;
+    return 0;
+}
+}
+function calculateAll(){
+  let s1 = calculateSemester(semestre1,"s1Table","avgS1","creditS1");
+  let s2 = calculateSemester(semestre2,"s2Table","avgS2","creditS2");
+
+  document.getElementById("finalS1").textContent=s1.toFixed(2);
+  document.getElementById("finalS2").textContent=s2.toFixed(2);
+
+  let annual = (s1 && s2) ? (s1 + s2) / 2 : "-";
+  document.getElementById("annual").textContent=annual.toFixed(2);
+}
+
+function resetAll(){
+  document.querySelectorAll('input').forEach(i=>i.value='');
+  calculateAll();
+}
+document.addEventListener("input",function(e){
+
+  if(e.target.tagName === "INPUT"){
+
+    let value = parseFloat(e.target.value);
+
+    if(value > 20){
+      e.target.value = 20;
+    }
+
+    if(value < 0){
+      e.target.value = 0;
+    }
+
+    // حفظ القيمة
+    localStorage.setItem(e.target.id , e.target.value);
+
+  } 
+      calculateAll();
+
+    // استرجاع البيانات المحفوظة
+window.addEventListener("load",function(){
+
+  document.querySelectorAll("input").forEach(input=>{
+
+    let savedValue = localStorage.getItem(input.id);
+
+    if(savedValue !== null){
+      input.value = savedValue;
+    }
+
+  });
+
+  calculateAll();
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

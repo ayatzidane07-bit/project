@@ -1,0 +1,263 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MediaGuide</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    
+    <div class="logo-container">
+      <img class="logo" src="img/graduation-cap-svgrepo-com.svg" alt="MediaGuide Logo">
+     <h2 class="site-title">InfoStudy</h2>
+    </div>
+    
+ <nav class="nav-center">
+    <a href="#hero" class="nav-link">Home</a>
+    <a href="#welcome" class="nav-link">Welcome</a>
+    <a href="#contact" class="nav-link">Contact</a>
+
+    <a href="logout.php" class="logout-btn">
+    <i class="fas fa-sign-out-alt"></i>
+    Logout
+   </a>
+</nav>
+
+</header>
+  
+<section class="hero" id="hero">
+
+   
+    <div class="floating-shape shape1"></div>
+    
+
+      
+    <div class="hero-content">
+
+       
+      
+       
+      <h1 class="gradient-text">Create • Learn • Succeed</h1>
+  
+        <p>
+            A modern academic guide designed for Media students,  
+            helping you understand your studies, calculate your GPA,  
+            and manage your university life.
+        </p>
+       <a href="#levels" class="btn-primary hero-btn">
+   Explore Academic Path
+   <img class="Alogo" src="img/arrow-right-solid-full.svg">
+</a>
+
+
+    </div>
+
+   <div class="hero-imge">
+          <img src="img/c2c50f6a9135622df0b78504788a91b8.png" class="img-fluid animated" alt="">
+        </div>
+
+     
+</section>
+     <div class="custom-shape-divider-bottom-1726960185">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+</div>
+
+  <section class="levels" id="levels">
+  
+    <img src="img/08837ca38359b66cc48121d8a5dea390.png" class="background-img">
+
+    
+
+    <h1>Select Your Academic Level</h1>
+    <p>Choose your level to access courses and GPA calculation</p>
+
+    <div class="cards">
+    <a href="Licance.html" class="card-link">
+     <div class="card">
+        <img class="card-logo" src="img/laptop-code-solid-full.svg" alt="Licence 1 Logo">
+        <h2>Licence </h2>
+        <span> Undergraduate degree focusing on fundamental knowledge</span>
+     </div>
+    </a>
+    <a href="Master.html" class="card-link">
+    <div class="card">
+        <img class="card-logo" src="img/user-graduate-solid-full.svg" alt="Licence 2 Logo">
+        <h2>Master</h2>
+        <span> Graduate degree focusing on advanced specialization</span>
+    </div>
+    
+    
+  </div>
+ </section>
+ <section class="help-section" id="help">
+    <h1 class="help-title">Student Help Center</h1>
+    <p class="help-subtitle">Tools to help you study smarter</p>
+
+    <div class="cards">
+
+       <a href="Memoire/landing.html" class="card-link">
+    <div class="card">
+        <img class="card-logo" src=" img/calendar-days-solid-full.svg" alt="Licence 3 Logo">
+        <h2>Note</h2>
+        <span>Notes & time management</span>
+    </div>
+    </a>
+
+    <a href="Memoire/landing.html" class="card-link">
+    <div class="card">
+        <img class="card-logo" src=" img/bots-brands-solid-full.svg" alt="Licence 3 Logo">
+        <h2>Chatbot</h2>
+        <span>Ask questions and get instant help.</span>
+    </div>
+    </a>
+
+    </div>
+</section>
+  
+ <section class="welcome" id="welcome">
+
+    <div class="welcome-container">
+
+       <h1 class="main-title">
+    Computer Science at University of  <br> Ghardaïa
+      </h1>
+
+        <p class="intro">
+            The Computer Science (Informatique) department at the University of Ghardaïa 
+            prepares students with strong theoretical and practical foundations in 
+            programming, algorithms, data structures, artificial intelligence, 
+            and information systems.
+        </p>
+
+        <p>
+            The program focuses on developing analytical thinking, problem-solving skills, 
+            and technological innovation. Students are trained to design, build, and manage 
+            modern digital systems that serve society in various sectors including 
+            education, industry, healthcare, and public administration.
+        </p>
+
+        <div class="welcome-stats">
+            <div class="stat-box">
+                <h3>Programming</h3>
+                <span>Software Development & Algorithms</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Data & Systems</h3>
+                <span>Databases & Information Systems</span>
+            </div>
+
+            <div class="stat-box">
+                <h3>Innovation</h3>
+                <span>AI & Emerging Technologies</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+    <h1>Contact</h1>
+    <p>If you have any question or suggestion, feel free to contact us</p>
+
+    <div class="contact-box">
+        <form id="contactForm" class="contact-form"  method="POST">
+
+    <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+    <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+    <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+
+    <button type="submit" class="btn-primary" >Send Message</button>
+           <p id="formMsg"></p>
+
+        
+</form>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<footer class="main-footer">
+
+
+ <div class="footer-wave">
+    <svg viewBox="0 0 1440 100">
+        <path fill="#0f172a" fill-opacity="1"
+        d="M0,64L80,58.7C160,53,320,43,480,42.7C640,43,800,53,960,58.7C1120,64,1280,64,1360,64L1440,64L1440,0L0,0Z">
+        </path>
+    </svg>
+ </div>
+    <div class="footer-container">
+
+        <!-- Logo & Description -->
+        <div class="footer-section">
+            <div class="footer-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>InfoStudy</h2>
+            </div>
+            <p>
+                A dedicated platform for Computer Science students in Ghardaia,
+                designed to organize courses, practical work, and calculate academic averages efficiently.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#levels">Subjects</a></li>
+                <li><a href="calcule.html">Grade Calculator</a></li>
+                <li><a href="Memoire/landing.html">Time Management</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-phone"></i> +213 6 00 00 00 00</p>
+            <p><i class="fas fa-envelope"></i> contact@gcsportal.dz</p>
+            <p><i class="fas fa-map-marker-alt"></i> Ghardaia, Algeria</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 InfoStudy | All Rights Reserved
+    </div>
+
+</footer>
+<script>
+const sections = document.querySelectorAll('.footer-section');
+
+window.addEventListener('scroll', () => {
+    sections.forEach(section => {
+        const position = section.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if (position < screenHeight - 100) {
+            section.classList.add('show');
+        }
+    });
+});
+</script>
+</body>
+</html>

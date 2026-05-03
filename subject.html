@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subject Page</title>
+
+<style>
+*{
+box-sizing:border-box;
+transition:all .25s ease;
+}
+
+body{  
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#d1dde1,#ffffff);
+color:white;
+}
+
+/* CONTAINER */
+
+.container{
+    width:100%;
+    min-height:100vh;
+
+    margin:0;
+    padding:80px 40px;
+
+    background:#0e2a33; 
+
+    border-radius:0;    
+    box-shadow:none;    
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:40px;
+}
+
+.header img{
+width:250px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.header img:hover{
+transform:scale(1.05);
+}
+
+.title h1{
+margin:0;
+font-size:36px;
+}
+
+.title p{
+color:#a8c5cc;
+margin-top:10px;
+}
+
+/* MODULE INFO */
+
+.module-info{
+margin-top:15px;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.module-info span{
+background:#123944;
+padding:6px 12px;
+border-radius:6px;
+font-size:14px;
+color:#7adfff;
+}
+
+/* TABS */
+
+.tabs{
+display:flex;
+gap:40px;
+padding:20px 40px;
+border-top:1px solid rgba(255,255,255,0.1);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.tab{
+cursor:pointer;
+font-weight:600;
+color:#9bbdc5;
+padding-bottom:8px;
+position:relative;
+}
+
+.tab:hover{
+color:white;
+}
+
+.tab.active{
+color:white;
+border-bottom:3px solid #00c3ff;
+}
+
+/* TAB ANIMATION */
+
+.tab::after{
+content:"";
+position:absolute;
+bottom:0;
+left:0;
+width:0%;
+height:2px;
+background:#00c3ff;
+transition:0.3s;
+}
+
+.tab:hover::after{
+width:100%;
+}
+
+/* CONTENT */
+
+.content{
+padding:40px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+}
+
+/* CARDS */
+
+.card{
+background:#123944;
+padding:25px;
+border-radius:12px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+transform:translateY(-6px) scale(1.02);
+box-shadow:0 18px 30px rgba(0,0,0,0.45);
+}
+
+.card h3{
+margin-top:0;
+color:#7adfff;
+}
+
+.card ul{
+padding-left:20px;
+}
+
+.card li{
+margin:8px 0;
+}
+
+/* LINKS */
+
+.card a{
+color:#7adfff;
+text-decoration:none;
+font-weight:500;
+}
+
+.card a:hover{
+text-decoration:underline;
+}
+
+/* QUOTE */
+
+.quote{
+margin:30px;
+background:#123944;
+padding:25px;
+text-align:center;
+border-radius:10px;
+font-style:italic;
+color:#a6d7e0;
+border-left:4px solid #00c3ff;
+}
+
+/* HIDDEN */
+
+.hidden{
+display:none;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+.content{
+grid-template-columns:1fr;
+}
+
+.header{
+flex-direction:column;
+gap:20px;
+text-align:center;
+}
+
+.header img{
+width:200px;
+}}
+.back-btn{
+    position:fixed;   /* أفضل من absolute */
+    top: 40px;
+    left:40px;        /* 👈 أقصى اليسار */
+
+    background:#123944;
+    color:#fff;
+
+    padding:8px 16px;
+    border-radius:25px;
+
+    text-decoration:none;
+    font-size:14px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+    z-index:999;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+}
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.back-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+<div class="container">
+<a href="javascript:history.back()" class="back-btn">← Back</a>
+
+<div class="header">
+ 
+<div class="title">
+<h1 id="module-name"></h1>
+<p id="module-description"></p>
+
+<div class="module-info">
+<span id="module-coef"></span>
+<span id="module-credits"></span>
+<span id="module-type"></span>
+</div>
+
+</div>
+
+
+<img src="img/geralt-artificial-intelligence-9908402_1280.jpg">
+
+</div>
+
+<div class="tabs">
+
+<div class="tab active" onclick="showTab('courses',this)">COURSES</div>
+<div class="tab" onclick="showTab('td',this)">TD</div>
+<div class="tab" onclick="showTab('tp',this)">TP</div>
+<div class="tab" onclick="showTab('exams',this)">EXAMS</div>
+
+</div>
+
+<!-- COURSES -->
+
+<div id="courses" class="content">
+
+<div class="card">
+<h3>Course Material</h3>
+<ul id="cours-list">
+<li>No course available</li>
+</ul>
+</div>
+
+</div>
+
+<!-- TD -->
+
+<div id="td" class="content hidden">
+
+<div class="card">
+<h3>Tutorial Sessions (TD)</h3>
+<ul id="td-list">
+<li>No TD available</li>
+</ul>
+</div>
+
+</div>
+
+<!-- TP -->
+
+<div id="tp" class="content hidden">
+
+<div class="card">
+<h3>Lab Work</h3>
+<ul id="tp-list">
+<li>No TP available</li>
+</ul>
+</div>
+
+</div>
+
+<!-- EXAMS -->
+
+<div id="exams" class="content hidden">
+
+<div class="card">
+<h3>Evaluation & Exams</h3>
+<ul id="exam-list">
+<li> Exam available</li>
+</ul>
+</div>
+
+</div>
+
+<div class="quote">
+"Always draw your data structures on paper before you start coding."
+</div>
+
+</div>
+
+<script>
+
+function showTab(id,el){
+
+document.querySelectorAll(".content").forEach(c=>{
+c.classList.add("hidden")
+})
+
+document.getElementById(id).classList.remove("hidden")
+
+document.querySelectorAll(".tab").forEach(t=>{
+t.classList.remove("active")
+})
+
+el.classList.add("active")
+
+}
+
+/* =============================
+   LOAD MODULE FROM JSON
+============================= */
+
+const params = new URLSearchParams(window.location.search);
+const moduleId = params.get("id");
+
+fetch("data.json")
+.then(response => response.json())
+.then(data => {
+
+const module = data[moduleId];
+
+if(!module) return;
+
+/* اسم المادة */
+
+document.getElementById("module-name").textContent = module.name;
+
+/* الوصف */
+document.getElementById("module-description").textContent = module.description;  
+
+
+document.getElementById("module-coef").textContent =
+"Coefficient: " + module.coefficient;
+
+document.getElementById("module-credits").textContent =
+"Credits: " + module.credits;
+
+document.getElementById("module-type").textContent =
+module.type;
+
+/* COURSES */
+
+if("cours" in module){
+document.getElementById("cours-list").innerHTML =
+`<li><a href="${module.cours}" style="color:white">Course Material</a></li>`;
+}else{
+document.getElementById("courses").style.display="none";
+document.querySelector(".tab:nth-child(1)").style.display="none";
+}
+
+/* TD */
+
+if("td" in module){
+document.getElementById("td-list").innerHTML =
+`<li><a href="${module.td}" style="color:white">TD Exercises</a></li>`;
+}else{
+document.getElementById("td").style.display="none";
+document.querySelector(".tab:nth-child(2)").style.display="none";
+}
+
+/* TP */
+
+if("tp" in module){
+document.getElementById("tp-list").innerHTML =
+`<li><a href="${module.tp}" style="color:white">TP Work</a></li>`;
+
+document.getElementById("tp-list2").innerHTML =
+`<li><a href="${module.tp}" style="color:white">TP Work</a></li>`;
+}else{
+document.getElementById("tp").style.display="none";
+document.querySelector(".tab:nth-child(3)").style.display="none";
+}
+
+/* EXAMS */
+
+if("exam" in module){
+document.getElementById("exam-list").innerHTML =
+`<li><a href="${module.exam}" style="color:white">Exam</a></li>`;
+}else{
+document.getElementById("exams").style.display="none";
+document.querySelector(".tab:nth-child(4)").style.display="none";
+}
+
+});
+
+</script>
+
+</body>
+</html>

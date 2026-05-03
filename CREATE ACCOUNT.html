@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Account</title>
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND */
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#1e293b,#020617);
+overflow:hidden;
+}
+
+/* GLOW EFFECT */
+body::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:#4f46e5;
+filter:blur(150px);
+opacity:0.4;
+top:-100px;
+left:-100px;
+}
+
+/* CARD */
+.card{
+width:420px;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 20px 60px rgba(0,0,0,0.5);
+position:relative;
+z-index:2;
+animation:fadeUp 1s ease;
+}
+
+/* TITLE */
+.card h2{
+text-align:center;
+color:white;
+margin-bottom:20px;
+font-size:28px;
+background:linear-gradient(90deg,#4f46e5,#22c55e);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* INPUT */
+.input-box{
+position:relative;
+margin-bottom:18px;
+}
+
+.input-box input{
+width:100%;
+padding:14px 14px 14px 45px;
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.2);
+background:rgba(255,255,255,0.05);
+color:white;
+outline:none;
+transition:0.3s;
+}
+
+/* ICON */
+.input-box img{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+width:20px;
+opacity:0.7;
+}
+
+/* FOCUS */
+.input-box input:focus{
+border-color:#4f46e5;
+box-shadow:0 0 0 3px rgba(79,70,229,0.2);
+}
+
+/* MESSAGES */
+small{
+display:block;
+font-size:12px;
+margin-top:-10px;
+margin-bottom:10px;
+color:#f87171;
+}
+
+.valid{
+color:#4ade80;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#4f46e5,#22c55e);
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 25px rgba(79,70,229,0.5);
+}
+
+button:disabled{
+background:#555;
+cursor:not-allowed;
+}
+.error{
+    color:#ef4444;
+    font-size:12px;
+    margin-top:5px;
+    display:block;
+}
+
+.input-error{
+    border:2px solid #ef4444 !important;
+    background:#ffe5e5;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Create Account</h2>
+
+
+<form action="create_account.php" method="POST" >
+
+<div class="input-box">
+<img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png">
+<input type="text" name="firstname" placeholder="First Name" required>
+</div>
+
+<div class="input-box">
+<img src="https://cdn-icons-png.flaticon.com/512/1946/1946429.png">
+<input type="text" name="lastname" placeholder="Last Name" required>
+</div>
+
+<div class="input-box">
+<img src="https://cdn-icons-png.flaticon.com/512/561/561127.png">
+<input type="email" id="email" name="email" placeholder="University Email" required>
+<small class="error" id="emailError"></small>
+
+</div>
+<small id="emailMsg"></small>
+
+<div class="input-box">
+<img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png">
+<input type="password" id="password" name="password" placeholder="Password (min 8 chars)" required>
+<small class="error" id="passwordError"></small>
+</div> 
+<small id="passMsg"></small>
+
+<button >Create Account</button>
+
+</form>
+
+</div>
+
+<script>
+
+const form = document.querySelector("form");
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
+const emailError = document.getElementById("emailError");
+const passwordError = document.getElementById("passwordError");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // تنظيف
+    emailError.textContent = "";
+    passwordError.textContent = "";
+
+    email.classList.remove("input-error");
+    password.classList.remove("input-error");
+
+    let formData = new FormData(form);
+
+    fetch("create_account.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.status === "error"){
+
+            if(data.field === "email"){
+                emailError.textContent = data.message;
+                email.classList.add("input-error");
+            }
+
+            if(data.field === "password"){
+                passwordError.textContent = data.message;
+                password.classList.add("input-error");
+            }
+
+        } else {
+            window.location.href = "index.html";
+        }
+
+    });
+});
+</script>
+
+
+</body>
+</html>

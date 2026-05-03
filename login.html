@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f5f7fb;
+}
+
+/* MAIN CONTAINER */
+.login-container{
+width:1000px;
+height:650px;
+position: relative;
+background:white;
+border-radius:20px;
+display:flex;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+.login-form h1{
+    font-size:34px;
+    font-weight:700;
+    margin-bottom:10px;
+
+    background: linear-gradient(90deg,#111827,#4f46e5);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.login-form p{
+    font-size:15px;
+    color:#6b7280;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+.login-form{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    padding:60px;
+    gap:10px;
+}
+.login-form input{
+    width:100%;
+    padding:14px 15px;
+
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+
+    margin-bottom:15px;
+
+    font-size:14px;
+
+    transition:0.3s;
+}
+
+/* Focus 🔥 */
+.login-form input:focus{
+    border-color:#080543;
+    box-shadow:0 0 0 3px rgba(79,70,229,0.15);
+}
+/* LEFT SIDE */
+.login-left{
+width:50%;
+position:relative;
+padding:50px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.login-left h2{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.login-left p{
+color:#777;
+margin-bottom:30px;
+}
+.login-left{
+animation: slideLeft 1s ease;
+}
+
+@keyframes slideLeft{
+from{
+opacity:0;
+transform:translateX(-50px);
+}
+to{
+opacity:1;
+transform:translateX(0);
+}
+}
+.login-form{
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* INPUT */
+.input-box{
+margin-bottom:20px;
+}
+
+.input-box input{
+width:100%;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+outline:none;
+transition:0.3s;
+}
+
+.input-box input:focus{
+border-color:#6c63ff;
+box-shadow:0 0 0 3px rgba(108,99,255,0.2);
+}
+
+/* BUTTON */
+.login-btn{
+    width:100%;
+    padding:16px;
+
+    border:none;
+    border-radius:14px;
+
+    background: linear-gradient(135deg,#0a073a,#1a0442);
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+    
+
+    cursor:pointer;
+
+    transition:all 0.3s ease;
+    box-shadow:0 10px 25px rgba(17, 13, 93, 0.3);
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* Hover */
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(16, 15, 52, 0.5);
+}
+
+/* Click */
+.login-btn:active{
+    transform:scale(0.96);
+}
+
+/* Glow Animation 🔥 */
+.login-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+    transition:0.5s;
+}
+
+.login-btn:hover::before{
+    left:100%;
+}
+
+/* RIGHT SIDE */
+.login-right{
+width:50%;
+position:relative;
+transition:0.3s ease;
+    cursor:pointer;
+overflow:hidden;
+background:linear-gradient(135deg,#111,#2b2b5e);
+display:flex;
+
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.login-right img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+top:0;
+left:0;
+}
+.login-right::after{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+}
+.login-right-content{
+position:relative;
+z-index:2;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.login-container{
+animation: fadeIn 1s ease;
+}
+.login-right img{
+animation: zoomBg 10s infinite alternate ease-in-out;
+}
+
+.overlay-text{
+    position:absolute;
+    bottom:60px;
+    left:40px;
+    right:40px;
+
+    color:white;
+    z-index:2;
+
+    animation: fadeUp 1.2s ease;
+}
+
+.overlay-text h2{
+    font-size:32px;
+    font-weight:700;
+
+    background: linear-gradient(90deg,#00c6ff,#0072ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.overlay-text p{
+    margin-top:10px;
+    font-size:16px;
+    color:#d1d5db;
+}
+
+@keyframes zoomBg{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.1);
+}
+}
+.login-container{
+box-shadow:
+0 20px 50px rgba(0,0,0,0.2),
+0 0 60px rgba(99,102,241,0.2);
+}
+.input-box input:hover{
+border-color:#6c63ff;
+}
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+/* SMALL */
+@media(max-width:900px){
+.login-container{
+flex-direction:column;
+height:auto;
+width:95%;
+}
+
+.login-left,
+.login-right{
+width:100%;
+}
+/* الحاوية */
+.login-right{
+    position:relative;
+    overflow:hidden;
+}
+
+/* الصورة */
+.login-right img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+/* عند التفعيل */
+.login-right.active img{
+    opacity:0; /* 👈 تختفي الصورة */
+    transform:scale(0.9);
+}
+
+/* شاشة التأكيد */
+.confirm-box{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:#0b0f1a;
+
+    opacity:0;
+    transform:scale(0.8);
+    transition:0.5s;
+}
+
+/* عند التفعيل */
+.login-right.active .confirm-box{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* علامة الصح */
+.check{
+    font-size:60px;
+    color:#00ffcc;
+
+    margin-bottom:10px;
+    animation: pop 0.5s ease;
+}
+
+/* النص */
+.confirm-box p{
+    color:white;
+    font-size:20px;
+}
+
+/* animation */
+@keyframes pop{
+    0%{transform:scale(0)}
+    80%{transform:scale(1.2)}
+    100%{transform:scale(1)}
+}
+
+}
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.popup-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:300px;
+    text-align:center;
+}
+
+.popup-box input{
+    width:100%;
+    padding:10px;
+    margin:15px 0;
+}
+
+.popup-box button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+.switch{
+margin-top:15px;
+color:#4f46e5;
+cursor:pointer;
+font-size:14px;
+}
+
+/* animation when switching */
+.container.register-mode .left{
+transform:translateX(100%);
+}
+
+.container.register-mode .right{
+transform:translateX(-100%);
+}
+.icon-input{
+position:relative;
+}
+
+.input-icon{
+position:absolute;
+left:12px;
+top:50%;
+transform:translateY(-50%);
+width:18px;
+height:18px;
+opacity:0.6;
+}
+
+.icon-input input{
+padding-left:40px; /* يخلي مكان للأيقونة */
+}
+
+.eye{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+width:20px;
+height:20px;
+cursor:pointer;
+}
+.bottom-link{
+position:absolute;
+bottom:70px;
+left:0;
+width:100%;
+text-align:center;
+font-size:14px;
+}
+.bottom-link a{
+color:#4f46e5;
+text-decoration:none;
+font-weight:600;
+}
+
+.bottom-link a:hover{
+text-decoration:underline;
+}
+.logo-container{
+    
+backdrop-filter: blur(6px);
+padding:6px 10px;
+border-radius:10px;
+background:rgba(255,255,255,0.1);
+position:absolute;
+
+top:15px;
+left:20px;
+display:flex;
+align-items:center;
+gap:6px;
+z-index:10;
+}
+
+.logo{
+width:54px;
+height:54px;
+}
+
+
+.error{
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
+
+.input-error{
+    border: 2px solid #ef4444 !important;
+    background: #ffe5e5;
+}
+
+</style>
+</head>
+
+<body>
+   
+<div class="login-container">
+
+
+     
+<!-- LEFT -->
+<div class="login-left">
+
+    <div class="logo-container">
+  <img class="logo" src="img/graduation-cap-svgrepo-com.svg" alt="Logo">
+  
+</div>
+
+<h2>Welcome Back!</h2>
+<p>Please login to continue</p>
+
+<form id="loginForm" method="POST" action="login.php">
+
+<!-- EMAIL -->
+<div class="input-box icon-input">
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" class="input-icon">
+
+    <input type="email" id="email" name="email" placeholder="Email">
+    <small class="error" id="emailError"></small>
+</div>
+
+<small id="emailMsg"></small>
+
+<div class="input-box icon-input">
+    <img src="https://cdn-icons-png.flaticon.com/512/3064/3064155.png" class="input-icon">
+
+     <input type="password" id="password" name="password" placeholder="Password">
+    <small class="error" id="passwordError"></small>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/159/159604.png"
+         class="eye"
+         id="eyeIcon"
+         onclick="togglePassword()">
+</div>
+
+<small id="passMsg"></small>
+<button type="submit" class="login-btn">Log In</button>
+
+</form>
+
+<div class="bottom-link">
+    <span>Don't have an account?</span>
+    <a href="CREATE ACCOUNT.html" style="color:#4f46e5; margin-left:5px;">Sign up</a>
+</div>
+</div>
+
+<!-- RIGHT -->
+<div class="login-right">
+   <img src="img/geralt-artificial-intelligence-9908402_1280.jpg">
+
+
+    
+</div>
+
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <p id="popupMsg"></p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+<script>
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+
+const emailMsg = document.getElementById("emailMsg");
+const passMsg = document.getElementById("passMsg");
+
+/* SHOW / HIDE PASSWORD */
+function togglePassword(){
+if(password.type === "password"){
+password.type = "text";
+document.getElementById("eyeIcon").src =
+"https://cdn-icons-png.flaticon.com/512/2767/2767146.png";
+}else{
+password.type = "password";
+document.getElementById("eyeIcon").src =
+"https://cdn-icons-png.flaticon.com/512/159/159604.png";
+}
+}
+const form = document.getElementById("loginForm");
+
+
+
+const emailError = document.getElementById("emailError");
+const passwordError = document.getElementById("passwordError");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // تنظيف الأخطاء
+    emailError.textContent = "";
+    passwordError.textContent = "";
+
+    email.classList.remove("input-error");
+    password.classList.remove("input-error");
+
+    let formData = new FormData(form);
+
+    fetch("login.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.status === "error"){
+
+            if(data.field === "email"){
+                emailError.textContent = data.message;
+                email.classList.add("input-error");
+            }
+
+            else if(data.field === "password"){
+                passwordError.textContent = data.message;
+                password.classList.add("input-error");
+            }
+
+            else{
+                emailError.textContent = data.message;
+            }
+
+        } else {
+            window.location.href = "index.html";
+        }
+
+    })
+    .catch(() => {
+        emailError.textContent = "Server error";
+    });
+});
+
+</script>
+</body>
+</html>
